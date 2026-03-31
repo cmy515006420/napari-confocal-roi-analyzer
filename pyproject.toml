@@ -1,0 +1,54 @@
+[project]
+name = "confocal-roi-analyzer"
+version = "0.1.0"
+description = "napari plugin for ROI-based confocal vacuole quantification"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "OpenAI starter scaffold" }
+]
+classifiers = [
+  "Framework :: napari",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "License :: OSI Approved :: BSD License",
+  "Operating System :: MacOS"
+]
+dependencies = [
+  "napari>=0.6.0",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "scikit-image>=0.24",
+  "scipy>=1.13",
+  "magicgui>=0.10",
+  "openpyxl>=3.1"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-qt>=4.4",
+  "ruff>=0.8"
+]
+
+[project.entry-points."napari.manifest"]
+confocal-roi-analyzer = "confocal_roi_analyzer:napari.yaml"
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

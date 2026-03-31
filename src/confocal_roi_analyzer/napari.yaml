@@ -1,0 +1,9 @@
+name: confocal-roi-analyzer
+contributions:
+  commands:
+    - id: confocal-roi-analyzer.make_widget
+      title: Open Confocal ROI Analyzer
+      python_name: confocal_roi_analyzer._widget:ConfocalAnalyzerWidget
+  widgets:
+    - command: confocal-roi-analyzer.make_widget
+      display_name: Confocal ROI Analyzer
