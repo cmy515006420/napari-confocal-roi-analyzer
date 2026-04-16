@@ -4,14 +4,15 @@ version = "0.1.0"
 description = "napari plugin for ROI-based confocal vacuole quantification"
 readme = "README.md"
 requires-python = ">=3.11"
+license = { file = "LICENSE" }
 authors = [
-  { name = "OpenAI starter scaffold" }
+  { name = "Confocal ROI Analyzer contributors" }
 ]
 classifiers = [
   "Framework :: napari",
+  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
-  "License :: OSI Approved :: BSD License",
   "Operating System :: MacOS"
 ]
 dependencies = [
@@ -21,7 +22,8 @@ dependencies = [
   "scikit-image>=0.24",
   "scipy>=1.13",
   "magicgui>=0.10",
-  "openpyxl>=3.1"
+  "openpyxl>=3.1",
+  "imagecodecs>=2024.6"
 ]
 
 [project.optional-dependencies]
@@ -52,3 +54,6 @@ line-length = 100
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = [
+  "ignore:`json_encoders` is deprecated.*",
+]
